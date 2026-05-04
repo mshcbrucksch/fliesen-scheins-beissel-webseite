@@ -108,6 +108,34 @@ rita/
 
 ---
 
+## Deployment mit Vercel
+
+### 1. Vercel-Konto erstellen
+
+Unter [vercel.com](https://vercel.com/) ein kostenloses Konto erstellen (Anmeldung mit GitHub empfohlen).
+
+### 2. Projekt importieren
+
+1. Im Vercel-Dashboard auf **"Add New..." > "Project"** klicken.
+2. Das GitHub-Repository auswaehlen.
+3. Vercel erkennt automatisch, dass es ein Next.js-Projekt ist — keine Anpassungen noetig.
+4. Auf **"Deploy"** klicken.
+
+### 3. Eigene Domain verbinden
+
+1. Im Vercel-Dashboard das Projekt oeffnen > **"Settings" > "Domains"**.
+2. Die gewuenschte Domain eingeben (z.B. `www.scheins-beissel.de`).
+3. Beim Domain-Anbieter die DNS-Eintraege anpassen:
+   - **CNAME-Eintrag:** `www` → `cname.vercel-dns.com`
+   - **A-Eintrag:** `@` → `76.76.21.21`
+4. Vercel stellt automatisch ein SSL-Zertifikat aus.
+
+### 4. Automatische Deployments
+
+Jeder Push auf den `main`-Branch loest automatisch ein neues Deployment aus. Pull Requests erhalten eine eigene Preview-URL.
+
+---
+
 ## Häufige Probleme
 
 **"npm install" schlägt fehl**
