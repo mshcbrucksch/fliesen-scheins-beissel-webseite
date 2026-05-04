@@ -189,12 +189,12 @@ export default function Home() {
                 Mehr Informationen zum Stellenangebot
               </Link>
             </div>
-            <div className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-lg">
+            <div className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-white">
               <Image
                 src="/images/unternehmen/recruiting_video.jpg"
                 alt="Karriere bei Fliesen Scheins und Beißel"
                 fill
-                className="object-cover"
+                className="object-contain"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
