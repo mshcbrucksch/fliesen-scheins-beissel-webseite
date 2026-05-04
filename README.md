@@ -121,14 +121,44 @@ Unter [vercel.com](https://vercel.com/) ein kostenloses Konto erstellen (Anmeldu
 3. Vercel erkennt automatisch, dass es ein Next.js-Projekt ist — keine Anpassungen noetig.
 4. Auf **"Deploy"** klicken.
 
-### 3. Eigene Domain verbinden
+### 3. Eigene Domain verbinden (DNS-Einrichtung)
 
-1. Im Vercel-Dashboard das Projekt oeffnen > **"Settings" > "Domains"**.
-2. Die gewuenschte Domain eingeben (z.B. `www.scheins-beissel.de`).
-3. Beim Domain-Anbieter die DNS-Eintraege anpassen:
-   - **CNAME-Eintrag:** `www` → `cname.vercel-dns.com`
-   - **A-Eintrag:** `@` → `76.76.21.21`
-4. Vercel stellt automatisch ein SSL-Zertifikat aus.
+Damit die Website unter der eigenen Adresse (z.B. `www.scheins-beissel.de`) erreichbar ist, muss man dem Internet mitteilen, dass diese Adresse jetzt auf Vercel zeigt. Das funktioniert ueber sogenannte **DNS-Eintraege** — das ist so etwas wie ein Telefonbuch fuer das Internet, das Domainnamen zu Servern zuordnet.
+
+#### Schritt 1: Domain in Vercel eintragen
+
+1. Im Vercel-Dashboard das Projekt oeffnen.
+2. Auf **"Settings"** klicken, dann links auf **"Domains"**.
+3. Die Domain eingeben: `www.scheins-beissel.de` und auf **"Add"** klicken.
+4. Zusaetzlich auch `scheins-beissel.de` (ohne www) hinzufuegen.
+5. Vercel zeigt jetzt an, welche DNS-Eintraege beim Domain-Anbieter gesetzt werden muessen.
+
+#### Schritt 2: DNS-Eintraege beim Domain-Anbieter aendern
+
+Beim Anbieter, wo die Domain registriert ist (z.B. Strato, IONOS, Hetzner), muessen zwei Eintraege geaendert werden. Hier am Beispiel **Strato**:
+
+1. Bei [strato.de](https://www.strato.de) einloggen.
+2. Im Kundenbereich auf **"Domains"** > **"DNS-Verwaltung"** klicken (oder "Domainverwaltung" > die Domain auswaehlen > "DNS").
+3. Folgende Eintraege setzen:
+
+| Typ | Name / Host | Ziel / Wert | Bedeutung |
+|-----|-------------|-------------|-----------|
+| **A** | `@` (oder leer) | `76.76.21.21` | Leitet `scheins-beissel.de` (ohne www) zu Vercel |
+| **CNAME** | `www` | `cname.vercel-dns.com` | Leitet `www.scheins-beissel.de` zu Vercel |
+
+> **Einfach erklaert:**
+> - Der **A-Eintrag** sagt: "Wenn jemand `scheins-beissel.de` eingibt, schicke ihn zu dieser IP-Adresse (Vercel)."
+> - Der **CNAME-Eintrag** sagt: "Wenn jemand `www.scheins-beissel.de` eingibt, schicke ihn ebenfalls zu Vercel."
+
+**Bei IONOS (1&1):** Einloggen > "Domains & SSL" > Domain auswaehlen > "DNS" > Eintraege wie oben aendern.
+
+#### Schritt 3: Warten und pruefen
+
+- DNS-Aenderungen brauchen **bis zu 24 Stunden**, bis sie weltweit aktiv sind (meistens geht es aber in 5-30 Minuten).
+- Vercel stellt automatisch ein **SSL-Zertifikat** aus (das Schloss-Symbol im Browser), sobald die DNS-Eintraege korrekt sind.
+- Im Vercel-Dashboard unter "Domains" kann man den Status pruefen — dort steht dann **"Valid Configuration"** wenn alles passt.
+
+> **Tipp:** Falls nach 30 Minuten noch nichts passiert, den Browser-Cache leeren oder die Seite im Inkognito-Modus oeffnen.
 
 ### 4. Automatische Deployments
 
